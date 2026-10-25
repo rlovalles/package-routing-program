@@ -33,7 +33,7 @@ The program uses a nearest-neighbor algorithm to dynamically build each truck's 
 
 ## Screenshots
 
-**Status at 9:00 AM** (delayed package still waiting at the hub)
+**Status at 9:00 AM** (delayed package)
 ![Status at 9:00](screenshots/0900-delayed.png)
 
 **Status at 10:00 AM** (status of packages at 1000)
