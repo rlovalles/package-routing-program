@@ -1,7 +1,5 @@
 # **Package Routing Program**
-A Python-based delivery routing program built for a Salt Lake City delivery company. The program optimizes package deliveries using a self-adjusting nearest-neighbor algorithm and a hash table. 
-
-*Note: The repository is kept private during my enrollment at WGU per the academic integrity policy.*
+A Python-based delivery routing program built for a Salt Lake City delivery company. The program optimizes package deliveries using a self-adjusting nearest-neighbor algorithm and a hash table.
 
 ## **Problem:** 
 The delivery company needed a solution to route three delivery trucks across 40 packages, three trucks, two drivers, and maintaining a total mileage under 140-miles. Each package had specific constraints: delivery deadlines, truck assignments, delayed arrivals, and one package with an address that was not available until 10:20 am.
@@ -11,13 +9,13 @@ The program uses a nearest-neighbor algorithm to dynamically build each truck's 
 
 ## **Features:**
 - Hash table with chaining for collision handling
-- Nearest-neighbor algorithm that adjusts dynamincally baesd on truck location
+- Nearest-neighbor algorithm that adjusts dynamically based on truck location
 - Ability to check a package's status at any point in the day
 - Interactive command-line interface for live status lookup and mileage tracking
 
 ## **Results:**
 - All 40 packages delivered on time
-- Combined mileage across all three trucks: 108.0 miles
+- Combined mileage across all three trucks: 102.6 miles
 - Tightest deadline met: Package 15 delivered at 8:12 am against a 9:00 am deadline
 
 ## **Technologies:**
@@ -33,4 +31,17 @@ The program uses a nearest-neighbor algorithm to dynamically build each truck's 
 4. Run main.py
 5. Use the interactive menu to look up package statuses or view total mileage
 
+## Screenshots
+
+**Status at 9:00 AM** (delayed package still waiting at the hub)
+![Status at 9:00](screenshots/0900-delayed.png)
+
+**Status at 10:00 AM** (status of packages at 1000)
+![Status at 10:00](screenshots/1000-status.png)
+
+**Total mileage across all three trucks**
+![Total mileage](screenshots/total-mileage.png)
+
+**Exiting the program**
+![Exiting the program](screenshots/exiting-program.png)
 

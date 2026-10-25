@@ -1,6 +1,4 @@
-#Student ID: 002913438
-
-# Part C: Delivering all packages and meeting requirements.
+# Delivering all packages and meeting requirements.
 class Truck:
     # Tracking each truck's current location, mileage, departure time, and the package's its carrying.
     def __init__(self, truck_id, departure_time, packages):
@@ -12,13 +10,13 @@ class Truck:
         self.packages = packages
         self.mileage = 0.0
 
-    # Part C: Looking up the distance between two addresses using the address list and distances.
+    # Looking up the distance between two addresses using the address list and distances.
     def get_distance(self, address_a, address_b, addresses, distances):
         index_a = addresses.index(address_a)
         index_b = addresses.index(address_b)
         return distances[index_a][index_b]
 
-    # Part C: Using the nearest neighbor routing algorithm to find the closest undelivered package from the truck's current location.
+    # Using the nearest neighbor routing algorithm to find the closest undelivered package from the truck's current location.
     def run_route(self, addresses, distances):
         # Using a copy of the package list so that packages can be removed but not mess up the original list for later status checks.
         undelivered = self.packages.copy()
@@ -36,6 +34,11 @@ class Truck:
                     shortest_distance = distance
                     nearest_package = package
 
+            # If package 9 is the only one left and its correct address isn't known yet, wait until 10:20
+            if nearest_package is None:
+                self.current_time = "10:20"
+                continue
+
             # Driving to the nearest package's address
             self.mileage += shortest_distance
             # Truck speed is averaged at 18mph:
@@ -50,9 +53,12 @@ class Truck:
         # Returning the truck to the hub after all the packages are delivered
         distance_to_hub = self.get_distance(self.current_location, "HUB", addresses, distances)
         self.mileage += distance_to_hub
+        # Adding the drive time back to the hub so we know when the driver is free for another truck
+        travel_time_hours = distance_to_hub / 18
+        self.current_time = self.add_time(self.current_time, travel_time_hours)
         self.current_location = "HUB"
 
-    # Part C: Converting a time string and a number of hours to travel.
+    # Converting a time string and a number of hours to travel.
     def add_time(self, time_string, hours_to_add):
         current_hours, current_minutes = time_string.split(":")
         total_minutes = int(current_hours) * 60 + int(current_minutes)

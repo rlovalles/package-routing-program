@@ -1,6 +1,5 @@
-# Student ID: 002913438
 
-# Part A, B, C: Supporting class to represent a single package's data.
+# Supporting class to represent a single package's data.
 # Used by the HashTable to store and retrieve package details and by routing algorithm to track status and delivery time.
 class Package:
     def __init__(self, package_id, address, city, zip_code, deadline, weight, special_note):
@@ -24,7 +23,7 @@ class Package:
     def __str__(self):
         return f"Package {self.package_id}: {self.address}, {self.city} {self.zip_code} - Deadline: {self.deadline} - Truck: {self.truck_number}"
 
-    # Part D: Supports the interface to show correct package info at any time.
+    # Supports the interface to show correct package info at any time.
     def get_address(self, query_time):
         # Package 9 has a wrong address until 10:20 am.
         if self.package_id == 9 and query_time < "10:20":
@@ -36,7 +35,7 @@ class Package:
             return self.wrong_zip_code
         return self.zip_code
 
-    # Part D: Supports the interface to show devliery status at any time.
+    # Supports the interface to show devliery status at any time.
     def get_status(self, query_time):
         if self.package_id in [6, 25, 28, 32] and query_time < "09:05":
             # Includes the DELAYED status for packages 6, 25, 28, 32 since they won't arrive at the hub until 9:05 am
